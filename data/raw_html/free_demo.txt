@@ -1,0 +1,4 @@
+Free demo/book demo
+QuantixOne provides a free demo for users who want to understand the platform capabilities before purchasing. During the demo, users can explore features such as CRM management, AI automation, chatbots, and campaign setup.
+
+Users can book a demo by providing a preferred date. After booking, the QuantixOne team contacts the user to confirm the schedule and guide them through the platform.

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>QuantixOne Voice Assistant</title>
+
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at center, #203a43, #0f2027);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    p {
+      font-size: 14px;
+      color: #bbb;
+      margin-bottom: 30px;
+    }
+
+    /* 🎤 Voice Orb */
+    .orb {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #4fc3f7, #1976d2);
+      box-shadow: 0 0 30px rgba(79,195,247,0.6);
+      animation: idle 3s infinite ease-in-out;
+      margin: auto;
+    }
+
+    .listening {
+      animation: listening 1.2s infinite ease-in-out;
+    }
+
+    .speaking {
+      animation: speaking 0.8s infinite ease-in-out;
+      background: radial-gradient(circle at 30% 30%, #ffcc80, #fb8c00);
+      box-shadow: 0 0 40px rgba(255,152,0,0.9);
+    }
+
+    @keyframes idle {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes listening {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes speaking {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+
+    .status {
+      margin-top: 20px;
+      font-size: 14px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .connected { background: #2e7d32; }
+    .speaking-badge { background: #ff9800; color: #000; }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>QuantixOne</h2>
+  <p>Always listening · Click anywhere to interrupt</p>
+
+  <div id="orb" class="orb"></div>
+  <div id="status" class="status connected">Listening...</div>
+</div>
+
+<script>
+  let ws;
+  let recorder;
+  let stream;
+
+  let isBotSpeaking = false;
+  let currentAudio = null;
+
+  const orb = document.getElementById("orb");
+  const statusEl = document.getElementById("status");
+
+  // 🚀 AUTO CONNECT ON LOAD
+  window.onload = connect;
+
+  function connect() {
+    ws = new WebSocket("ws://127.0.0.1:8000/ws/voice");
+    ws.binaryType = "arraybuffer";
+
+    ws.onopen = () => {
+      startMic();
+    };
+
+    ws.onmessage = handleBotAudio;
+
+    ws.onclose = () => {
+      stopMic();
+      statusEl.textContent = "Disconnected";
+    };
+  }
+
+  // --------------------
+  // MICROPHONE
+  // --------------------
+  function startMic() {
+    if (isBotSpeaking) return;
+
+    orb.className = "orb listening";
+    statusEl.textContent = "Listening...";
+    statusEl.className = "status connected";
+
+    navigator.mediaDevices.getUserMedia({
+      audio: {
+        echoCancellation: true,
+        noiseSuppression: true,
+        autoGainControl: true
+      }
+    }).then(s => {
+      stream = s;
+      recorder = new MediaRecorder(stream);
+
+      recorder.ondataavailable = e => {
+        if (ws.readyState === WebSocket.OPEN && !isBotSpeaking && e.data.size > 2500) {
+          ws.send(e.data);
+        }
+      };
+
+      recorder.start();
+
+      setTimeout(() => {
+        recorder.stop();
+        stopMic();
+      }, 3000);
+    });
+  }
+
+  function stopMic() {
+    if (recorder && recorder.state !== "inactive") recorder.stop();
+    if (stream) stream.getTracks().forEach(t => t.stop());
+  }
+
+  // --------------------
+  // BOT AUDIO
+  // --------------------
+  function handleBotAudio(event) {
+    if (typeof event.data === "string") return;
+
+    stopMic();
+    isBotSpeaking = true;
+
+    orb.className = "orb speaking";
+    statusEl.textContent = "Speaking...";
+    statusEl.className = "status speaking-badge";
+
+    const audioBlob = new Blob([event.data], { type: "audio/mpeg" });
+    currentAudio = new Audio(URL.createObjectURL(audioBlob));
+
+    currentAudio.onended = () => {
+      isBotSpeaking = false;
+      setTimeout(startMic, 1200); // smooth transition
+    };
+
+    currentAudio.play();
+  }
+
+  // --------------------
+  // USER INTERRUPT
+  // --------------------
+  document.body.addEventListener("click", () => {
+    if (!isBotSpeaking) return;
+
+    currentAudio.pause();
+    currentAudio = null;
+    isBotSpeaking = false;
+    startMic();
+  });
+</script>
+
+</body>
+</html>

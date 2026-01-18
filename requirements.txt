@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+pydantic
+python-multipart
+openai-whisper
+ffmpeg-python
+faiss-cpu
+numpy
+scikit-learn
+reportlab
+PyPDF2
+langdetect
+openai
+groq
+python-dotenv
+requests
+jinja2

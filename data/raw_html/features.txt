@@ -1,0 +1,89 @@
+Features
+
+QuantixOne Core Modules
+Everything you need to run your agency, powered by AI that learns and adapts to your business.
+
+1)Smart CRM
+AI-powered customer relationship management that learns and adapts to your business patterns.
+
+Auto-tagging & segmentation
+Predictive lead scoring
+Smart contact enrichment
+Behavioral tracking
+
+2)AI Funnels
+Build high-converting funnels with AI assistance that optimizes for maximum conversions.
+
+AI-generated copy
+Smart A/B testing
+Conversion optimization
+Dynamic personalization
+
+3)Conversations
+Unified inbox with AI-powered responses and intelligent conversation routing.
+
+Multi-channel messaging
+AI response suggestions
+Smart routing
+Sentiment analysis
+
+4)Smart Calendar
+Intelligent scheduling that optimizes meeting times and automates follow-ups.
+
+AI scheduling optimization
+Automated reminders
+Buffer time management
+Timezone intelligence
+Reputation AI
+Monitor and manage your online reputation with AI-powered review management.
+
+Review monitoring
+Response automation
+Sentiment tracking
+Reputation scoring
+AI Agents
+Deploy intelligent agents that handle customer interactions 24/7 with human-like responses.
+
+Natural language processing
+Context awareness
+Learning capabilities
+Multi-language support
+Smart Invoicing
+Automated invoicing with AI-powered payment predictions and follow-up sequences.
+
+Auto-generated invoices
+Payment predictions
+Smart follow-ups
+Expense tracking
+
+5)Membership Hub
+Create and manage membership sites with AI-powered content recommendations.
+
+Content personalization
+Engagement tracking
+Automated onboarding
+Community features
+
+6)AI Marketplace
+Access thousands of AI-powered templates, automations, and integrations.
+
+Template library
+One-click installs
+Custom automations
+Integration marketplace
+
+7)WhatsApp Services
+Engage customers on WhatsApp with AI-powered automation and personalized messaging.
+
+Automated WhatsApp campaigns
+AI-driven chatbots
+Personalized messaging
+Real-time analytics
+
+8)Voice Services
+AI-powered voice interactions for seamless customer support and engagement.
+
+Voice-activated assistants
+Call sentiment analysis
+Automated call routing
+Voice-to-text transcription

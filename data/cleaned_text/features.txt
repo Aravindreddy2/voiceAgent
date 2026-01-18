@@ -1,0 +1,71 @@
+QuantixOne Core Modules
+
+Everything you need to run your agency, powered by AI that learns and adapts to your business.
+
+AI-powered customer relationship management that learns and adapts to your business patterns.
+
+Auto-tagging & segmentation
+
+Predictive lead scoring
+
+Smart contact enrichment
+
+Build high-converting funnels with AI assistance that optimizes for maximum conversions.
+
+Conversion optimization
+
+Dynamic personalization
+
+Unified inbox with AI-powered responses and intelligent conversation routing.
+
+Multi-channel messaging
+
+AI response suggestions
+
+Intelligent scheduling that optimizes meeting times and automates follow-ups.
+
+AI scheduling optimization
+
+Buffer time management
+
+Timezone intelligence
+
+Monitor and manage your online reputation with AI-powered review management.
+
+Deploy intelligent agents that handle customer interactions 24/7 with human-like responses.
+
+Natural language processing
+
+Learning capabilities
+
+Multi-language support
+
+Automated invoicing with AI-powered payment predictions and follow-up sequences.
+
+Auto-generated invoices
+
+Create and manage membership sites with AI-powered content recommendations.
+
+Content personalization
+
+Automated onboarding
+
+Access thousands of AI-powered templates, automations, and integrations.
+
+Integration marketplace
+
+Engage customers on WhatsApp with AI-powered automation and personalized messaging.
+
+Automated WhatsApp campaigns
+
+Personalized messaging
+
+AI-powered voice interactions for seamless customer support and engagement.
+
+Voice-activated assistants
+
+Call sentiment analysis
+
+Automated call routing
+
+Voice-to-text transcription
